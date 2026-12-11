@@ -3,7 +3,7 @@ import express from "express";
 const app = express();
 const PORT = 3000;
 
-// ---- Data (in memory) ----
+//Data (in memory)
 const events = [
   { id: "e1", title: "Hackathon Kick-off", date: "2026-12-04", place: "Main Hall", going: false },
   { id: "e2", title: "Football: CS vs EE", date: "2026-12-06", place: "Sports Field", going: false },
@@ -35,10 +35,10 @@ function validateEvent(body) {
   return errors;
 }
 
-// ---- Middleware ----
+//Middleware
 app.use(express.json());
 
-// ---- Routes ----
+//Routes
 app.get("/api/events", (req, res) => {
   const q = typeof req.query.q === "string" ? req.query.q.trim().toLowerCase() : "";
   if (!q) {
